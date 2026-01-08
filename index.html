@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RA Baterias - Painel Estratégico Integrado</title>
+    
+    <!-- Tailwind CSS (Estilos Visuais) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .custom-scroll::-webkit-scrollbar { width: 8px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #888; border-radius: 4px; }
+        .custom-scroll::-webkit-scrollbar-thumb:hover { background: #555; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-red-700 text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center">
+            <div class="text-center md:text-left mb-2 md:mb-0">
+                <h1 class="text-2xl md:text-3xl font-extrabold flex items-center justify-center md:justify-start">
+                    <span class="bg-yellow-500 text-black px-2 mr-2 rounded">RA</span> BATERIAS
+                </h1>
+                <p class="text-gray-200 text-xs md:text-sm mt-1">Painel de Reestruturação Estratégica</p>
+            </div>
+            <div class="text-right hidden md:block">
+                <p class="text-xs text-gray-300">Consultoria:</p>
+                <p class="font-bold text-yellow-400">BLADETEC SOLUÇÕES</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navegação -->
+    <nav class="bg-white shadow-sm sticky top-20 z-40 overflow-x-auto">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-nowrap md:flex-wrap gap-2 py-3 justify-start md:justify-center min-w-max">
+                <button onclick="switchTab('visao')" class="tab-btn active px-4 py-2 rounded-full text-sm font-bold flex items-center gap-2 bg-gray-900 text-yellow-400 ring-2 ring-yellow-500" data-target="visao">
+                    <i data-lucide="trending-up" class="w-4 h-4"></i> Visão Geral
+                </button>
+                <button onclick="switchTab('estudo')" class="tab-btn px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2 bg-gray-100 text-gray-600 hover:bg-gray-200" data-target="estudo">
+                    <i data-lucide="file-text" class="w-4 h-4"></i> Estudo Completo
+                </button>
+                <button onclick="switchTab('estrategia')" class="tab-btn px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2 bg-gray-100 text-gray-600 hover:bg-gray-200" data-target="estrategia">
+                    <i data-lucide="target" class="w-4 h-4"></i> Plano de Ação
+                </button>
+                <button onclick="switchTab('marketing')" class="tab-btn px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2 bg-gray-100 text-gray-600 hover:bg-gray-200" data-target="marketing">
+                    <i data-lucide="map-pin" class="w-4 h-4"></i> Marketing
+                </button>
+                <button onclick="switchTab('educacao')" class="tab-btn px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2 bg-gray-100 text-gray-600 hover:bg-gray-200" data-target="educacao">
+                    <i data-lucide="book-open" class="w-4 h-4"></i> Cursos
+                </button>
+                <button onclick="switchTab('canvas')" class="tab-btn px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2 bg-gray-100 text-gray-600 hover:bg-gray-200" data-target="canvas">
+                    <i data-lucide="layout-grid" class="w-4 h-4"></i> Meu Canvas
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8 flex-grow max-w-5xl">
+
+        <!-- ABA 1: VISÃO GERAL (Mantida) -->
+        <div id="visao" class="tab-content active fade-in">
+            <div class="bg-white p-6 rounded-lg shadow-lg border-l-4 border-red-600 mb-6">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                    <i data-lucide="truck" class="mr-2 text-red-600"></i> O "Calor" do Mercado em São Gonçalo
+                </h2>
+                <p class="text-gray-700 leading-relaxed mb-4">
+                    <strong>Análise Local:</strong> A região de Porto Velho e Barro Vermelho possui alta densidade de veículos populares e de trabalho (Uber, entregadores). O mercado de <em>"Auto Socorro de Bateria"</em> (levamos até você) está super aquecido. O cliente hoje prefere pagar um pouco mais pela comodidade de não ter que fazer "chupeta" no carro para chegar à loja.
+                </p>
+                <div class="bg-yellow-50 p-4 rounded border border-yellow-200">
+                    <p class="text-sm text-yellow-800 font-semibold">
+                        💡 Oportunidade Oculta: Baterias Estacionárias (Nobreaks/Sistemas de Som) têm margem de lucro maior e menos concorrência predatória que as automotivas.
+                    </p>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto bg-white rounded-lg shadow-lg">
+                <table class="min-w-full">
+                    <thead class="bg-gray-900 text-white">
+                        <tr>
+                            <th class="py-3 px-4 text-left">Prazo</th>
+                            <th class="py-3 px-4 text-left">Tendência do Setor</th>
+                            <th class="py-3 px-4 text-left">O que fazer hoje?</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-700 divide-y">
+                        <tr class="bg-gray-50">
+                            <td class="py-3 px-4 font-bold">2 Anos (Curto)</td>
+                            <td class="py-3 px-4">Domínio total do atendimento via WhatsApp e Google Meu Negócio. O cliente não quer ligar, quer mandar mensagem.</td>
+                            <td class="py-3 px-4 font-semibold text-red-700">Migrar para modelo "Loja em Casa" (Home Base) para zerar custo de aluguel e focar capital em estoque.</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 font-bold">5 Anos (Médio)</td>
+                            <td class="py-3 px-4">Aumento de carros com sistemas Start-Stop (baterias mais caras e complexas) e híbridos leves.</td>
+                            <td class="py-3 px-4">Especialização técnica. Não basta vender, tem que saber configurar o sistema eletrônico do carro após a troca.</td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td class="py-3 px-4 font-bold">10 Anos (Longo)</td>
+                            <td class="py-3 px-4">Eletrificação da frota e baterias como serviço (aluguel de energia) e reciclagem obrigatória rigorosa.</td>
+                            <td class="py-3 px-4">Tornar-se um ponto de coleta certificado e revenda autorizada de baterias de alta performance para energia solar/híbridos.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ABA 2: ESTUDO COMPLETO (Mantido) -->
+        <div id="estudo" class="tab-content fade-in">
+             <div class="bg-white p-8 rounded-lg shadow-lg text-gray-800 leading-relaxed custom-scroll h-[80vh] overflow-y-auto">
+                <div class="border-b-2 border-red-600 pb-4 mb-6 text-center">
+                    <h1 class="text-2xl font-extrabold text-gray-900 uppercase">Estudo de Caso Estratégico</h1>
+                    <h2 class="text-lg font-bold text-red-700 mt-2">Migração para Modelo 'Dark Store' e Reestruturação da 'RA Baterias'</h2>
+                    <p class="text-sm text-gray-500 mt-2">Relatório Técnico - Consultoria BLADETEC</p>
+                </div>
+
+                <div class="space-y-8">
+                    <section>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 bg-gray-100 p-2 border-l-4 border-yellow-500">1. Introdução e Contextualização Estratégica</h3>
+                        <p class="mb-3">O presente relatório técnico, atualizado sob a metodologia da BLADETEC, ajusta o diagnóstico da "RA Baterias" frente a um cenário de <em>Force Majeure</em>: a instabilidade contratual do ponto comercial atual, derivada de um litígio familiar do locador, impõe risco iminente de despejo.</p>
+                        <p class="mb-3">Contudo, o que parece uma crise apresenta-se como a oportunidade ideal para uma <strong>Pivotagem de Modelo de Negócios</strong>. A Rosilene possui um ativo estratégico subutilizado: <strong>sua residência no bairro Porto Velho</strong>.</p>
+                        <p class="bg-blue-50 p-3 rounded border border-blue-100 text-blue-900 font-medium">Neste formato, a casa em Porto Velho torna-se a base operacional (estoque e escritório), eliminando o custo de aluguel comercial e permitindo que a empresa opere com estrutura enxuta (lean), focada 100% em Delivery e Serviços Externos.</p>
+                    </section>
+
+                    <section>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 bg-gray-100 p-2 border-l-4 border-yellow-500">2. Análise Geoeconômica: Porto Velho como Base Logística</h3>
+                        <p class="mb-3">A transferência da operação para Porto Velho é geograficamente favorável. O bairro funciona como um "hinterland" (área de suporte) para o eixo comercial de Barro Vermelho e Neves.</p>
+                        <ul class="list-disc ml-6 space-y-2">
+                            <li><strong>Proximidade Mantida:</strong> A distância entre Porto Velho e Barro Vermelho é irrelevante para operações motorizadas (menos de 5-10 minutos de moto).</li>
+                            <li><strong>Acesso a Novos Clusters:</strong> Porto Velho oferece acesso rápido à região de Neves e Vila Lage, áreas com alta densidade industrial.</li>
+                        </ul>
+                    </section>
+
+                    <section>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 bg-gray-100 p-2 border-l-4 border-yellow-500">3. Diagnóstico Evolutivo: A Vantagem "Asset-Light"</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                            <div class="bg-red-50 p-4 rounded border border-red-100">
+                                <h4 class="font-bold text-red-800 mb-2">Antes (Loja Física)</h4>
+                                <p class="text-sm">Aluguel + Condomínio + Luz Comercial consumiam grande parte da margem. Pressão para vender itens de baixo valor (óleo sem troca) para pagar contas.</p>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded border border-green-100">
+                                <h4 class="font-bold text-green-800 mb-2">Agora (Dark Store / Casa)</h4>
+                                <p class="text-sm">Sem aluguel, o ponto de equilíbrio cai drasticamente. Os <strong>R$ 1.500,00 a R$ 2.000,00</strong> economizados podem virar 4 a 6 baterias novas por mês.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 bg-gray-100 p-2 border-l-4 border-yellow-500">4. Resumo do Plano de Ação (Conceitual)</h3>
+                        <ul class="list-disc ml-6 space-y-2">
+                            <li><strong>Fase 1:</strong> Migração e Legalização Tática (Adequação da casa com pallets e kit segurança).</li>
+                            <li><strong>Fase 2:</strong> A Ofensiva Digital (Google Meu Negócio configurado para Área de Cobertura).</li>
+                            <li><strong>Fase 3:</strong> Parceria Logística (Mecânico parceiro para instalação).</li>
+                        </ul>
+                        <p class="text-sm italic mt-2 text-gray-500">* Detalhes operacionais disponíveis na aba "Plano de Ação".</p>
+                    </section>
+
+                    <section>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 bg-gray-100 p-2 border-l-4 border-yellow-500">5. Tendências de Mercado</h3>
+                        <p class="mb-2"><strong>2026-2028:</strong> O crescimento do e-commerce de autopeças exige rapidez. Pequenos estoques descentralizados (como a casa em Porto Velho) permitem entregas em menos de 30 min.</p>
+                        <p><strong>Logística Reversa Lucrativa:</strong> A venda consolidada da sucata (chumbo) pagará a conta de luz e internet da residência.</p>
+                    </section>
+
+                    <section class="bg-gray-900 text-white p-6 rounded-lg">
+                        <h3 class="text-xl font-bold text-yellow-400 mb-4 border-b border-gray-700 pb-2">6. Projeções Financeiras Ajustadas (Sem Aluguel)</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <p class="text-gray-400 text-sm uppercase tracking-wide">Cenário Antigo (Inviável)</p>
+                                <div class="flex justify-between items-end border-b border-gray-700 py-2"><span>Faturamento:</span> <span class="font-mono">R$ 3.000</span></div>
+                                <div class="flex justify-between items-end border-b border-gray-700 py-2 text-red-400"><span>Custos (Loja):</span> <span class="font-mono">- R$ 2.500</span></div>
+                                <div class="flex justify-between items-end py-2 font-bold text-xl"><span>Lucro Real:</span> <span class="text-red-500">R$ 500</span></div>
+                            </div>
+                            <div>
+                                <p class="text-green-400 text-sm uppercase tracking-wide">Cenário Novo (Dark Store)</p>
+                                <div class="flex justify-between items-end border-b border-gray-700 py-2"><span>Faturamento:</span> <span class="font-mono">R$ 3.000</span></div>
+                                <div class="flex justify-between items-end border-b border-gray-700 py-2 text-yellow-200"><span>Custos (Casa)+Mkt:</span> <span class="font-mono">- R$ 1.000</span></div>
+                                <div class="flex justify-between items-end py-2 font-bold text-xl"><span>Lucro Real:</span> <span class="text-green-500">R$ 2.000</span></div>
+                            </div>
+                        </div>
+                        <p class="text-center mt-4 text-sm text-gray-400 italic font-bold">
+                            * Projeção de 6 meses: Com R$ 500 de anúncios, meta de faturamento R$ 8k e lucro de R$ 5k (limpo).
+                        </p>
+                    </section>
+
+                    <section>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 bg-gray-100 p-2 border-l-4 border-yellow-500">7. Conclusão</h3>
+                        <p class="mb-4 text-gray-700 leading-relaxed">
+                            A saída da loja física não é um recuo, é uma evolução estratégica. A residência em Porto Velho oferece a "pista de decolagem" que a RA Baterias precisa: custo fixo próximo de zero.
+                            O sucesso agora depende puramente da capacidade de operar o WhatsApp e gerenciar a logística.
+                        </p>
+                        <div class="bg-yellow-50 border-l-4 border-black p-4">
+                            <p class="font-bold text-red-700">O risco de despejo tornou-se a alavanca para a modernização do negócio.</p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABA 3: PLANO DE AÇÃO (Mantido) -->
+        <div id="estrategia" class="tab-content fade-in">
+            <h2 class="text-2xl font-bold text-gray-800 mb-2">Plano de Ação: Do Físico ao Digital</h2>
+            <p class="text-gray-600 mb-6">Foco total em eliminar custos fixos e aumentar a margem de lucro.</p>
+
+            <div class="relative border-l-4 border-gray-300 ml-4 space-y-8">
+              
+              <!-- Etapa 1 -->
+              <div class="relative pl-8">
+                <div class="absolute -left-3 top-0 bg-red-600 h-6 w-6 rounded-full border-4 border-white"></div>
+                <h3 class="font-bold text-lg text-red-700">IMEDIATO (Mês 1): Operação Enxuta (Home Base)</h3>
+                <div class="bg-white p-4 rounded shadow mt-2">
+                  <p class="text-gray-700 mb-2"><strong>Ação:</strong> Sair da loja alugada e transferir o estoque para a casa em Porto Velho.</p>
+                  <ul class="list-disc ml-5 text-gray-600 space-y-1">
+                    <li>Organizar o espaço em casa (prateleiras seguras e ventiladas para baterias).</li>
+                    <li>Comunicar clientes atuais via WhatsApp sobre o "Novo Modelo Delivery".</li>
+                    <li>Eliminar estoque "encalhado" de óleo (fazer uma promoção de queima de estoque antes de sair da loja).</li>
+                  </ul>
+                  <span class="inline-block mt-2 px-3 py-1 bg-green-100 text-green-800 text-xs font-bold rounded">Meta: Reduzir Custo Fixo em 100% (Aluguel)</span>
+                </div>
+              </div>
+
+              <!-- Etapa 2 -->
+              <div class="relative pl-8">
+                <div class="absolute -left-3 top-0 bg-yellow-500 h-6 w-6 rounded-full border-4 border-white"></div>
+                <h3 class="font-bold text-lg text-yellow-700">CURTO PRAZO (Mês 2-3): Estruturação de Vendas</h3>
+                <div class="bg-white p-4 rounded shadow mt-2">
+                  <p class="text-gray-700 mb-2"><strong>Ação:</strong> Implementar o "SOS Bateria".</p>
+                  <ul class="list-disc ml-5 text-gray-600 space-y-1">
+                    <li>Definir raio de atendimento em SG (ex: Porto Velho, Barro Vermelho, Neves).</li>
+                    <li>Criar kit de instalação móvel (moto ou carro próprio).</li>
+                    <li>Focar na venda consultiva: "Eu levo e instalo para você".</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Etapa 3 -->
+              <div class="relative pl-8">
+                <div class="absolute -left-3 top-0 bg-gray-900 h-6 w-6 rounded-full border-4 border-white"></div>
+                <h3 class="font-bold text-lg text-gray-800">MÉDIO PRAZO (Mês 6+): Baterias Estacionárias</h3>
+                <div class="bg-white p-4 rounded shadow mt-2">
+                  <p class="text-gray-700 mb-2"><strong>Ação:</strong> Buscar clientes corporativos.</p>
+                  <ul class="list-disc ml-5 text-gray-600 space-y-1">
+                    <li>Visitar pequenos comércios, provedores de internet locais e escritórios que usam nobreaks.</li>
+                    <li>Oferecer contrato de manutenção preventiva.</li>
+                  </ul>
+                  <span class="inline-block mt-2 px-3 py-1 bg-blue-100 text-blue-800 text-xs font-bold rounded">Meta: Aumentar Ticket Médio</span>
+                </div>
+              </div>
+
+            </div>
+        </div>
+
+        <!-- ABA 4: MARKETING (ALTERADA CONFORME SOLICITAÇÃO) -->
+        <div id="marketing" class="tab-content fade-in">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Marketing de Guerrilha</h2>
+                <p class="text-gray-600">Ações baratas que trazem dinheiro rápido. Não precisa de agência cara.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Google Meu Negócio -->
+                <div class="bg-white p-5 rounded-lg shadow border-t-4 border-blue-600">
+                    <h3 class="font-bold text-lg text-blue-800 flex items-center mb-3">
+                        <i data-lucide="map" class="mr-2"></i> O Google (Vital)
+                    </h3>
+                    <div class="space-y-3 text-sm text-gray-700">
+                        <p><strong>Problema:</strong> Você não quer divulgar seu endereço de casa.</p>
+                        <p><strong>Solução:</strong> Ao cadastrar no Google Meu Negócio, marque a opção <em>"Atendo clientes no local deles"</em> e <strong>NÃO</strong> marque "Atendo na minha loja". Isso cria uma "Área de Cobertura" (círculo vermelho no mapa) e esconde sua rua.</p>
+                        <hr>
+                        <p><strong>Como pedir avaliação:</strong> O cliente só avalia se for fácil. Gere um Link Curto no perfil do Google e mande no WhatsApp assim que finalizar o serviço:</p>
+                        <div class="bg-gray-100 p-2 rounded italic text-gray-600 border border-gray-300">
+                            "Dona Maria, obrigada pela preferência! Se puder clicar aqui e dar 5 estrelas, ajuda muito minha pequena empresa a crescer: [LINK]"
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scripts de Venda -->
+                <div class="bg-white p-5 rounded-lg shadow border-t-4 border-green-600">
+                    <h3 class="font-bold text-lg text-green-800 flex items-center mb-3">
+                        <i data-lucide="message-circle" class="mr-2"></i> Scripts para Copiar e Colar
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <p class="font-bold text-xs text-gray-500 uppercase">Cliente achou caro</p>
+                            <p class="text-sm bg-green-50 p-2 rounded border border-green-100">
+                                "Entendo, Sr. João. O valor inclui a <strong>entrega e a instalação profissional</strong> aí na sua porta, além da garantia de 1 ano. Se o senhor for num auto-center, vai gastar gasolina e tempo. Posso agendar para agora?"
+                            </p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-xs text-gray-500 uppercase">Cliente parou de responder</p>
+                            <p class="text-sm bg-green-50 p-2 rounded border border-green-100">
+                                "Oi, João! Consegui separar aquela bateria de 60Ah aqui. O motoboy está saindo para sua região em 10 min. Posso incluir a sua na rota para chegar rapidinho?" (Gatilho de Urgência)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rotina Diária -->
+                <div class="md:col-span-2 bg-white p-5 rounded-lg shadow border-t-4 border-yellow-500">
+                    <h3 class="font-bold text-lg text-gray-800 mb-3">🗓️ Rotina Diária da Dona Rosilene (Sugestão)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                        <div class="bg-gray-50 p-3 rounded">
+                            <strong class="block text-yellow-700 mb-1">Manhã (08h - 10h)</strong>
+                            <ul class="list-disc ml-4 space-y-1">
+                                <li>Postar Status no WhatsApp (foto de uma bateria ou dica de carro).</li>
+                                <li>Verificar mensagens de ontem à noite.</li>
+                                <li>Checar carga das baterias no estoque.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded">
+                            <strong class="block text-yellow-700 mb-1">Tarde (13h - 15h)</strong>
+                            <ul class="list-disc ml-4 space-y-1">
+                                <li>Rodar em oficinas mecânicas próximas: "Se aparecer carro com bateria ruim, me liga que pago comissão".</li>
+                                <li>Panfletar em ponto de Uber.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded">
+                            <strong class="block text-yellow-700 mb-1">Noite (18h - 19h)</strong>
+                            <ul class="list-disc ml-4 space-y-1">
+                                <li>Enviar mensagem para clientes de 1 ano atrás: "Sua bateria ainda está boa? Vamos fazer um teste grátis?"</li>
+                                <li>Organizar caixa do dia.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ABA 5: CURSOS (Mantida da versão completa) -->
+        <div id="educacao" class="tab-content fade-in">
+            <h2 class="text-2xl font-bold text-gray-800 flex items-center mb-4">
+                <i data-lucide="book-open" class="mr-2 text-blue-600"></i> Trilha de Conhecimento (Sebrae)
+            </h2>
+            <div class="space-y-4">
+                <div class="bg-white p-4 rounded shadow-sm border-l-4 border-blue-500">
+                    <h4 class="font-bold text-gray-800">1. Gestão Financeira (Fluxo de Caixa)</h4>
+                    <p class="text-sm text-gray-600 mb-2">Fundamental para aprender a separar o dinheiro da casa do dinheiro da loja.</p>
+                    <a href="https://sebrae.com.br/sites/PortalSebrae/cursosonline/gestao-financeira,f322b64d3b66d610VgnVCM1000004c00210aRCRD" target="_blank" class="inline-block bg-blue-100 text-blue-700 px-3 py-1 rounded text-sm font-bold hover:bg-blue-200 transition">Acessar Curso →</a>
+                </div>
+                <div class="bg-white p-4 rounded shadow-sm border-l-4 border-green-500">
+                    <h4 class="font-bold text-gray-800">2. Como vender pelo WhatsApp</h4>
+                    <p class="text-sm text-gray-600 mb-2">Técnicas para fechar venda rápido e usar as ferramentas Business.</p>
+                    <a href="https://sebrae.com.br/sites/PortalSebrae/cursosonline" target="_blank" class="inline-block bg-green-100 text-green-700 px-3 py-1 rounded text-sm font-bold hover:bg-green-200 transition">Acessar Curso →</a>
+                </div>
+                <div class="bg-white p-4 rounded shadow-sm border-l-4 border-purple-500">
+                    <h4 class="font-bold text-gray-800">3. Planejamento (Canvas)</h4>
+                    <p class="text-sm text-gray-600 mb-2">Entender o modelo de negócio (use a aba "Meu Canvas" deste app).</p>
+                    <a href="https://sebrae.com.br/sites/PortalSebrae/cursosonline/canvas-voce-e-seu-negocio-no-papel,2322b64d3b66d610VgnVCM1000004c00210aRCRD" target="_blank" class="inline-block bg-purple-100 text-purple-700 px-3 py-1 rounded text-sm font-bold hover:bg-purple-200 transition">Acessar Curso →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABA 6: CANVAS (Mantida da versão completa) -->
+        <div id="canvas" class="tab-content fade-in">
+             <div class="bg-white p-6 rounded-lg shadow-lg border-t-4 border-yellow-500">
+                <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800 flex items-center">
+                            <i data-lucide="layout-grid" class="mr-2 text-yellow-600"></i> Meu Modelo de Negócio
+                        </h2>
+                        <p class="text-gray-600 text-sm mt-1">Preencha os campos abaixo. Salvo no navegador.</p>
+                        <a href="https://sebrae.com.br/sites/PortalSebrae/cursosonline/canvas-voce-e-seu-negocio-no-papel,2322b64d3b66d610VgnVCM1000004c00210aRCRD" target="_blank" class="text-xs text-blue-600 hover:underline flex items-center mt-1"><i data-lucide="external-link" class="w-3 h-3 mr-1"></i> Aprenda a preencher com o Sebrae</a>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="saveStatus" class="text-green-600 font-bold text-sm hidden">Salvo com sucesso!</span>
+                        <button onclick="saveCanvas()" class="flex items-center px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 shadow-md">
+                            <i data-lucide="save" class="mr-2 w-4 h-4"></i> Salvar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Canvas Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                    <div class="space-y-1">
+                        <label class="font-bold text-gray-700 flex items-center"><i data-lucide="users" class="w-4 h-4 mr-1 text-gray-500"></i> Parceiros</label>
+                        <p class="text-xs text-gray-500">Quem ajuda você? (Mecânico, Fornecedor).</p>
+                        <textarea id="parceiros" class="w-full p-2 border rounded h-24" placeholder="Ex: Oficina do Zé, Moura..."></textarea>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="font-bold text-gray-700 flex items-center"><i data-lucide="settings" class="w-4 h-4 mr-1 text-gray-500"></i> Atividades</label>
+                        <p class="text-xs text-gray-500">O que faz todo dia? (Vender, Entregar).</p>
+                        <textarea id="atividades" class="w-full p-2 border rounded h-24" placeholder="Ex: Compra e venda, entrega..."></textarea>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="font-bold text-gray-700 flex items-center"><i data-lucide="gift" class="w-4 h-4 mr-1 text-gray-500"></i> Proposta de Valor</label>
+                        <p class="text-xs text-gray-500">Por que você? (Rapidez, Instalação).</p>
+                        <textarea id="proposta" class="w-full p-2 border rounded h-24 bg-yellow-50 border-yellow-300" placeholder="Ex: Bateria em 40min em casa..."></textarea>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="font-bold text-gray-700 flex items-center"><i data-lucide="heart" class="w-4 h-4 mr-1 text-gray-500"></i> Relacionamento</label>
+                        <p class="text-xs text-gray-500">Como mantém o cliente?</p>
+                        <textarea id="relacionamento" class="w-full p-2 border rounded h-24" placeholder="Ex: WhatsApp, Pós-venda..."></textarea>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="font-bold text-gray-700 flex items-center"><i data-lucide="user-check" class="w-4 h-4 mr-1 text-gray-500"></i> Segmentos</label>
+                        <p class="text-xs text-gray-500">Quem compra? (Uber, Empresas).</p>
+                        <textarea id="segmentos" class="w-full p-2 border rounded h-24" placeholder="Ex: Motoristas de app..."></textarea>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="font-bold text-gray-700 flex items-center"><i data-lucide="megaphone" class="w-4 h-4 mr-1 text-gray-500"></i> Canais</label>
+                        <p class="text-xs text-gray-500">Onde o cliente te acha?</p>
+                        <textarea id="canais" class="w-full p-2 border rounded h-24" placeholder="Ex: Google, Indicação..."></textarea>
+                    </div>
+                    <div class="md:col-span-3 grid grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label class="font-bold text-red-700 flex items-center"><i data-lucide="trending-down" class="w-4 h-4 mr-1"></i> Custos</label>
+                            <p class="text-xs text-gray-500">O que gasta dinheiro?</p>
+                            <textarea id="custos" class="w-full p-2 border border-red-200 bg-red-50 rounded h-20" placeholder="Ex: Estoque, Gasolina..."></textarea>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="font-bold text-green-700 flex items-center"><i data-lucide="trending-up" class="w-4 h-4 mr-1"></i> Receitas</label>
+                            <p class="text-xs text-gray-500">Como ganha dinheiro?</p>
+                            <textarea id="receitas" class="w-full p-2 border border-green-200 bg-green-50 rounded h-20" placeholder="Ex: Venda, Instalação, Sucata..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-6 mt-auto">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-sm">Desenvolvido por Jorge - BLADETEC SOLUÇÕES © 2024</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        lucide.createIcons();
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-gray-900', 'text-yellow-400', 'ring-2', 'ring-yellow-500', 'active');
+                btn.classList.add('bg-gray-100', 'text-gray-600');
+            });
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            const activeBtn = document.querySelector(`button[data-target="${tabId}"]`);
+            activeBtn.classList.remove('bg-gray-100', 'text-gray-600');
+            activeBtn.classList.add('bg-gray-900', 'text-yellow-400', 'ring-2', 'ring-yellow-500', 'active');
+            
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        const canvasFields = ['parceiros', 'atividades', 'recursos', 'proposta', 'relacionamento', 'canais', 'segmentos', 'custos', 'receitas'];
+
+        function loadCanvas() {
+            const savedData = localStorage.getItem('ra_canvas_data_gold');
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                canvasFields.forEach(field => {
+                    if (document.getElementById(field)) document.getElementById(field).value = data[field] || '';
+                });
+            }
+        }
+
+        function saveCanvas() {
+            const data = {};
+            canvasFields.forEach(field => {
+                const el = document.getElementById(field);
+                if (el) data[field] = el.value;
+            });
+            localStorage.setItem('ra_canvas_data_gold', JSON.stringify(data));
+            
+            const status = document.getElementById('saveStatus');
+            status.classList.remove('hidden');
+            setTimeout(() => status.classList.add('hidden'), 2000);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCanvas();
+            switchTab('visao'); 
+        });
+    </script>
+</body>
+</html>
